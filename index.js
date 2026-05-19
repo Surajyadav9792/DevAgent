@@ -441,3 +441,15 @@ You are now operating as a professional autonomous cross-platform AI software en
         }
     }
 }
+    
+while(true){
+   const  question =readlineSync.question("Hi I am a DevAgent what you need to built: ");
+   if(question=="exit"){
+    break;
+   }
+   History.push({
+    role:'user',
+    parts:[{text:question}]
+   });
+   await buildWebsite(question);
+}
